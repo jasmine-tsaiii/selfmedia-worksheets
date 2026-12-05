@@ -850,7 +850,7 @@ const COURSE = {
             { label: '我的目標卡', src: L1, ids: ['g1', 'g2', 'g3'] },
             { label: '我的定位 v1', src: L2, ids: ['n4'] },
             { label: '我的簡介三行', src: L3, ids: ['bio1', 'bio2', 'bio3'] },
-            { label: '我的 3 個主軸', src: L4, ids: ['ax1', 'ax2', 'ax3'] },
+            { label: '我的主題（第 4 堂）', src: L4, ids: ['ax1', 'ax2', 'ax3'] },
             { label: '我的最低標準', src: L4, ids: ['wk_min'] },
             { label: '我發出去的第一支和反應', ids: ['fr_hook', 'fr_nums'] },
           ],
@@ -858,8 +858,8 @@ const COURSE = {
 
 【原則】
 1. 只用我給的材料。我沒寫的內容，請不要自己編。
-2. 檢查的是「我的系統」（目標、定位、門面、主軸、頻率），不是流量數據。我現在作品很少，不要根據數字下結論。
-3. 請一次問我一個問題，等我回答再問下一個。總共 5 個問題，每個對應一項：目標、定位、門面、主軸、頻率。
+2. 檢查的是「我的系統」（目標、定位、門面、主題、頻率），不是流量數據。我現在作品很少，不要根據數字下結論。
+3. 請一次問我一個問題，等我回答再問下一個。總共 5 個問題，每個對應一項：目標、定位、門面、主題、頻率。
 4. 問題要具體，例如：「簡介第 1 行說你幫誰做什麼，你現在發的內容有兌現這一行嗎？」
 5. 不要替我決定要調什麼。5 題問完後，請幫我整理成：保留一件、調整一件、先停掉一件（每項最多一件），由我確認。
 6. 不寫療效、不保證結果；語氣溫和。
@@ -875,14 +875,14 @@ const COURSE = {
           ['1', '目標', '3 個月後想看到什麼？現在離它多遠？目標還是同一個嗎？', '第 1 堂目標卡'],
           ['2', '定位', '一句話定位 v1，現在發的內容還貼合嗎？', '第 2 堂'],
           ['3', '門面', '簡介三行和實際發的內容一致嗎？', '第 3 堂'],
-          ['4', '主軸', '3 個主軸，哪一個發起來最順？哪一個還沒發？', '第 4 堂'],
+          ['4', '主題', '我的主題，哪一個發起來最順？三種講法（心聲、教她一步、我的故事）有沒有偏一邊？', '第 4 堂'],
           ['5', '頻率', '現在的頻率，真的做得到嗎？', '第 4 堂'],
         ], note: '每一項寫一句就好，不用五項都深入。最想改的那一項，才是重點。' },
         { title: '期中調整計畫：每項最多一件', items: [
           '保留：做得好、不用動的一件事。',
           '調整：下個月要改的一件事。一個月只調一件，不然看不出是哪個有用。',
           '先停掉：先不做的一件事。減法也是調整。',
-          '常見的調整：頻率縮小、主軸先聚焦一個、簡介三行改成和內容一致、定位的用詞更貼近她的話。',
+          '常見的調整：頻率縮小、主題先聚焦一個、簡介三行改成和內容一致、定位的用詞更貼近她的話。',
           '想改整個定位？先記下來，課後一對一處理，今天先不動。',
         ] },
       ],
@@ -891,18 +891,18 @@ const COURSE = {
           { id: 'ref_goal', optional: true, type: 'area', label: '目標：3 個月後，我希望看到…', hint: '第 1 堂目標卡' },
           { id: 'ref_v1', optional: true, type: 'area', label: '定位 v1', hint: '第 2 堂' },
           { id: 'ref_bio1', optional: true, type: 'area', label: '簡介第 1 行', hint: '第 3 堂' },
-          { id: 'ref_ax1', optional: true, type: 'text', label: '主軸 1', hint: '第 4 堂' },
-          { id: 'ref_ax2', optional: true, type: 'text', label: '主軸 2' },
-          { id: 'ref_ax3', optional: true, type: 'text', label: '主軸 3' },
+          { id: 'ref_ax1', optional: true, type: 'text', label: '主題 1', hint: '第 4 堂' },
+          { id: 'ref_ax2', optional: true, type: 'text', label: '主題 2' },
+          { id: 'ref_ax3', optional: true, type: 'text', label: '主題 3' },
           { id: 'ref_freq', optional: true, type: 'text', label: '最低標準：每週最少幾則', hint: '第 4 堂' },
         ]},
         { title: '五項檢查：各寫一句', fields: [
           { id: 'ck1', optional: true, type: 'area', label: '① 目標：現在離它多遠？還是同一個嗎？' },
           { id: 'ck2', optional: true, type: 'area', label: '② 定位：我發的內容還貼合嗎？' },
           { id: 'ck3', optional: true, type: 'area', label: '③ 門面：簡介三行和內容一致嗎？' },
-          { id: 'ck4', optional: true, type: 'area', label: '④ 主軸：哪一個最順？哪一個還沒發？' },
+          { id: 'ck4', optional: true, type: 'area', label: '④ 主題：哪一個最順？三種講法有沒有偏一邊？' },
           { id: 'ck5', optional: true, type: 'area', label: '⑤ 頻率：我真的做得到嗎？' },
-          { id: 'ck_top', optional: true, type: 'radio', show: true, label: '五項裡，我最想改的是…', icons: { '目標': '🎯', '定位': '🧭', '門面': '🪞', '主軸': '🧱', '頻率': '🗓️' }, options: ['目標', '定位', '門面', '主軸', '頻率'] },
+          { id: 'ck_top', optional: true, type: 'radio', show: true, label: '五項裡，我最想改的是…', icons: { '目標': '🎯', '定位': '🧭', '門面': '🪞', '主題': '🧱', '頻率': '🗓️' }, options: ['目標', '定位', '門面', '主題', '頻率'] },
           { id: 'ck_why', optional: true, type: 'area', label: '這是我真的想改的，還是怕別人怎麼看？', hint: '誠實寫，沒有人會評分' },
         ]},
         { title: '我的期中調整計畫', gintro: '每項最多一件。寫具體的動作，不要寫「更努力」。', fields: [
@@ -1246,7 +1246,7 @@ function renderField(f, idOverride) {
   }
   return wrap;
 }
-/* 九宮格：8 個切角欄位圍成 3×3，中間是主軸（和主軸欄位同一份資料，兩邊同步） */
+/* 九宮格：8 個切角欄位圍成 3×3，中間是主題（和主題欄位同一份資料，兩邊同步） */
 function renderGrid(g) {
   const grid = el('div', { class: 'grid9' });
   const cell = (f, i) => {
@@ -1256,8 +1256,8 @@ function renderGrid(g) {
   };
   const center = el('div', { class: 'field gcell gcenter' });
   const cid = 'f_mirror_' + g.center;
-  center.append(el('label', { for: cid, text: g.centerLabel || '主軸' }));
-  const ta = el('textarea', { id: cid, class: 'mirror', 'data-src': g.center, placeholder: '寫下這個九宮格的主軸' });
+  center.append(el('label', { for: cid, text: g.centerLabel || '主題' }));
+  const ta = el('textarea', { id: cid, class: 'mirror', 'data-src': g.center, placeholder: '寫下這個九宮格的主題' });
   ta.value = state.values[g.center] || '';
   ta.addEventListener('input', () => {
     setVal(g.center, ta.value, true); fit(ta);

@@ -1261,7 +1261,7 @@ function renderField(f, idOverride) {
   }
   return wrap;
 }
-/* 九宮格：8 個切角欄位圍成 3×3，中間是主軸（和主軸欄位同一份資料，兩邊同步） */
+/* 九宮格：8 個切角欄位圍成 3×3，中間是主題（和主題欄位同一份資料，兩邊同步） */
 function renderGrid(g) {
   const grid = el('div', { class: 'grid9' });
   const cell = (f, i) => {
@@ -1271,8 +1271,8 @@ function renderGrid(g) {
   };
   const center = el('div', { class: 'field gcell gcenter' });
   const cid = 'f_mirror_' + g.center;
-  center.append(el('label', { for: cid, text: g.centerLabel || '主軸' }));
-  const ta = el('textarea', { id: cid, class: 'mirror', 'data-src': g.center, placeholder: '寫下這個九宮格的主軸' });
+  center.append(el('label', { for: cid, text: g.centerLabel || '主題' }));
+  const ta = el('textarea', { id: cid, class: 'mirror', 'data-src': g.center, placeholder: '寫下這個九宮格的主題' });
   ta.value = state.values[g.center] || '';
   ta.addEventListener('input', () => {
     setVal(g.center, ta.value, true); fit(ta);

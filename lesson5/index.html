@@ -1034,10 +1034,10 @@ const COURSE = {
         ] },
         { title: '下一堂：期中檢查，再用 AI 剪第一支影片', items: [
           '一起看你第一支的反應（只看哪裡可以調，不評價）。',
-          '期中檢查：回頭看前五堂寫下的目標、定位、簡介、主軸、頻率，這個月只調一件事。',
+          '期中檢查：回頭看前五堂寫下的目標、定位、簡介、主題、頻率，這個月只調一件事。',
           '學剪影片的完整流程（8 步）：簡單版、進階版、複雜版。',
           '用最簡單的版本，把你的素材剪成第一支成品。',
-          '請帶：發出去的作品和反應數字、一段 30–60 秒的口播素材（先裝好工具包、先跑過一次逐字稿）、這週寫的 5 個鉤子（第 7 堂批次小卡用）。前面幾堂的內容，用同一個瀏覽器會自動帶入；沒有的人，帶目標卡、定位 v1、簡介三行、3 個主軸、最低標準。',
+          '請帶：發出去的作品和反應數字、一段 30–60 秒的口播素材（先裝好工具包、先跑過一次逐字稿）、這週寫的 5 個鉤子（第 7 堂批次小卡用）。前面幾堂的內容，用同一個瀏覽器會自動帶入；沒有的人，帶目標卡、定位 v1、簡介三行、第 4 堂的主題、最低標準。',
         ] },
 
       ],
@@ -1263,7 +1263,7 @@ function renderField(f, idOverride) {
   }
   return wrap;
 }
-/* 九宮格：8 個切角欄位圍成 3×3，中間是主軸（和主軸欄位同一份資料，兩邊同步） */
+/* 九宮格：8 個切角欄位圍成 3×3，中間是主題（和主題欄位同一份資料，兩邊同步） */
 function renderGrid(g) {
   const grid = el('div', { class: 'grid9' });
   const cell = (f, i) => {
@@ -1273,8 +1273,8 @@ function renderGrid(g) {
   };
   const center = el('div', { class: 'field gcell gcenter' });
   const cid = 'f_mirror_' + g.center;
-  center.append(el('label', { for: cid, text: g.centerLabel || '主軸' }));
-  const ta = el('textarea', { id: cid, class: 'mirror', 'data-src': g.center, placeholder: '寫下這個九宮格的主軸' });
+  center.append(el('label', { for: cid, text: g.centerLabel || '主題' }));
+  const ta = el('textarea', { id: cid, class: 'mirror', 'data-src': g.center, placeholder: '寫下這個九宮格的主題' });
   ta.value = state.values[g.center] || '';
   ta.addEventListener('input', () => {
     setVal(g.center, ta.value, true); fit(ta);
