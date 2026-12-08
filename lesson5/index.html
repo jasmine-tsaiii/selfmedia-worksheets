@@ -947,6 +947,7 @@ const COURSE = {
             { label: '我不會這樣說', src: L3, ids: ['no1', 'no2', 'no3', 'no4', 'no5'] },
             { label: '我平常說話的樣子（一則文字）', ids: ['tone_sample'] },
             { label: '我的拍法', ids: ['sc_style'] },
+            { label: '我的第一個畫面', ids: ['sc_pic'] },
           ],
           body: `你是我的自媒體陪跑教練，溫暖、專業，不是代筆。請把我的草稿擴寫成 30 秒的口說腳本。
 
@@ -998,6 +999,7 @@ const COURSE = {
           { id: 'script', type: 'area', label: '我的 30 秒腳本（念得出來的字）', hint: '口說的字，一句念得完，約 120–150 字', placeholder: '鉤子……\n重點 1……\n重點 2……\n收尾：一個小動作或一個問題' },
           { id: 'sc_secs', optional: true, type: 'text', label: '念出來花了幾秒？', hint: '以念出來的秒數為準，超過就刪', pick: ['25', '30', '35', '40'], show: true },
           { id: 'sc_style', optional: true, type: 'radio', label: '我打算怎麼拍？', icons: { '口播': '🎙️', '字卡＋旁白': '🔤', '兩種都可以': '🎞️' }, options: ['口播', '字卡＋旁白', '兩種都可以'], show: true },
+          { id: 'sc_pic', optional: true, type: 'area', label: '第一個畫面（0–3 秒）', hint: '看得到的一個動作或場景。小禾（虛構）：把計時器從 20 分鐘轉成 1 分鐘', show: true },
           { id: 'sc_open', optional: true, type: 'area', label: '鉤子（0–3 秒）', hint: '用你在「② 鉤子」挑定的' },
           { id: 'sc_mid', optional: true, type: 'area', label: '兌現（3–25 秒）', hint: '接住鉤子、說出答案、給一個步驟；只留一個重點，一句一件事' },
           { id: 'sc_end', optional: true, type: 'area', label: '收尾（25–30 秒）', hint: '選一個：小動作、一個問題、預告下一支；她現在做得到，不推銷' },
