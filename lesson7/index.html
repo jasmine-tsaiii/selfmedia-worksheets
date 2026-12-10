@@ -804,6 +804,8 @@ const COURSE = {
     { from: L6, fromId: 'hw_style', to: 'ref_list' },
     { from: L6, fromId: 'hw_dict', to: 'pre_dict' },
     { from: L6, fromId: 'hw_plat', to: 'hw_plat' },
+    { from: 'smcourse-lesson3-v1', fromId: 'nm_show', to: 'kit_name' },
+    { from: 'smcourse-lesson3-v1', fromId: 'id_pick', to: 'kit_handle' },
   ],
 
   parts: [
@@ -826,6 +828,42 @@ const COURSE = {
           { id: 'pre_posted', optional: true, type: 'radio', show: true, label: '這週我發了幾支？', icons: { '0 支': '🧱', '1 支': '🌱', '2 支': '🌿', '3 支以上': '🌳' }, options: ['0 支', '1 支', '2 支', '3 支以上'] },
           { id: 'pre_stuck', optional: true, type: 'area', label: '剪的時候，哪一步最卡？' },
         ]},
+        { title: '我的剪片設定（勾一次，下面的 prompt 會自動帶入）', gintro: '不用另外裝剪片技能：在 course_kit 資料夾裡打開 Claude Code，它就會照工具包的規則剪。', fields: [
+          { id: 'kit_pal', optional: true, type: 'radio', show: true, label: '調色盤', icons: { 'sakura（溫柔療癒）': '🌸', 'forest（自然沉穩）': '🌿', 'cream_navy（文青雜誌）': '📰', 'mono（俐落專業）': '◼️', 'ocean（清爽運動）': '🌊' }, options: ['sakura（溫柔療癒）', 'forest（自然沉穩）', 'cream_navy（文青雜誌）', 'mono（俐落專業）', 'ocean（清爽運動）'] },
+          { id: 'kit_cap', optional: true, type: 'radio', show: true, label: '字幕底', icons: { 'white_glass（一般背景，預設）': '⬜', 'gray_glass（柔和不刺眼）': '🩶', 'dark_glass（白牆、亮背景）': '⬛' }, options: ['white_glass（一般背景，預設）', 'gray_glass（柔和不刺眼）', 'dark_glass（白牆、亮背景）'] },
+          { id: 'kit_name', optional: true, type: 'text', label: '影片上顯示的名字', hint: '第 3 堂寫過的顯示名稱會自動帶入' },
+          { id: 'kit_handle', optional: true, type: 'text', label: 'IG 帳號', hint: '第 3 堂寫過的帳號 ID 會自動帶入' },
+          { id: 'kit_anim', optional: true, type: 'radio', show: true, label: '動畫要多少？', icons: { '少：只在最重要的一句放重點卡': '🍃', '適中：列舉配列點、最重要那句配重點卡': '🌿', '多：每段都有動畫': '🌳' }, options: ['少：只在最重要的一句放重點卡', '適中：列舉配列點、最重要那句配重點卡', '多：每段都有動畫'] },
+          { id: 'kit_dont', optional: true, type: 'check', show: true, label: '不要做的事', options: ['不加音效', '不用卡通貼圖', '同時只出現一種動畫', '不把停頓剪光，每段結尾留半秒', '字幕和標題不寫療效、不保證結果', '不放數字承諾'] },
+          { id: 'kit_more', optional: true, type: 'area', label: '其他想交代的', hint: '例：速度不要加快；結尾一律放「歡迎留言＋追蹤」' },
+        ]},
+      ],
+      promptsEnd: true,
+      prompts: [
+        {
+          title: '🤖 第一次：請 Claude 幫你裝好環境', when: '只做一次；在 course_kit 資料夾裡打開 Claude Code 後貼上',
+          purpose: '安裝交給 Claude Code 做。需要輸入電腦密碼的步驟，它會給你一行指令，請你自己貼到「終端機」。',
+          steps: ['把 course_kit 資料夾放進「文件」。', '打開「終端機」，輸入 cd ~/Documents/course_kit 按 Enter，再輸入 claude 按 Enter。', '按「複製 prompt」貼上。', '它說裝好了，就可以剪第一支。'],
+          body: `我不會寫程式。這個資料夾是剪片工具包。
+請先閱讀 README.md 和 CLAUDE.md，然後幫我把環境裝好：檢查 Homebrew 和 ffmpeg，再執行 setup.sh。
+需要輸入電腦密碼的步驟，請給我一行指令，告訴我貼到「終端機」，我自己貼。
+每一步用簡單的中文告訴我你在做什麼。最後告訴我：裝好了沒、還缺什麼。`,
+        },
+        {
+          title: '🤖 每次剪片：用我的設定剪這支', when: '每支新影片；在 course_kit 資料夾裡打開 Claude Code 後貼上',
+          purpose: '把上面勾的設定帶進去，Claude 會照工具包的流程剪，先給你校對逐字稿再出片。',
+          warn: '貼上之後，把【影片路徑】換成你的影片（在 Finder 對影片按右鍵，按住 Option，選「拷貝路徑名稱」）。',
+          steps: ['勾好上面的設定（只要勾一次）。', '按「複製 prompt」貼進 Claude Code。', '把【影片路徑】換掉，按 Enter。', '校對逐字稿：一個一個看它不確定的字，這一步決定成品好不好。'],
+          body: `幫我剪這支影片：【影片路徑】
+請照這個資料夾的 CLAUDE.md 流程剪。
+風格：調色盤 {{kit_pal|sakura}}，字幕底 {{kit_cap|white_glass}}。
+名字「{{kit_name|（請問我）}}」，IG 帳號 {{kit_handle|（請問我）}}。
+動畫：{{kit_anim|適中：列舉配列點、最重要那句配重點卡}}。
+不要做的事：{{kit_dont|不加音效}}。
+其他：{{kit_more|無}}
+結尾那句問題，請先給我 3 個選項讓我選。
+輸出前，先給我看逐字稿，列出你不確定的字和想刪的句子，我確認後再輸出。輸出後告訴我成品在哪裡。`,
+        },
       ],
     },
     {
